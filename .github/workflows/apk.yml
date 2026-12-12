@@ -10,17 +10,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: join the uploaded 1.0.27 parts
+      - name: join the uploaded 1.0.28 parts
         run: |
           set -e
-          : > BotServer-1.0.27.apk
-          for i in 0 1 2 3; do
-            f=$(ls *-BotServer-1.0.27.apk.part$i 2>/dev/null | head -1)
-            if [ -z "$f" ]; then echo "missing part $i"; exit 1; fi
-            cat "$f" >> BotServer-1.0.27.apk
-          done
-          echo "f9f56d1bd8420a7389ddb5246452651d40b7cd8070578a19dead0adbf3d70877  BotServer-1.0.27.apk" | sha256sum -c -
-          ls -l BotServer-1.0.27.apk
+          if ls *-BotServer-1.0.28b.apk.part0 >/dev/null 2>&1; then
+            : > BotServer-1.0.28.apk
+            for i in 0 1 2 3; do
+              f=$(ls *-BotServer-1.0.28b.apk.part$i 2>/dev/null | head -1)
+              if [ -z "$f" ]; then echo "missing part $i"; exit 1; fi
+              cat "$f" >> BotServer-1.0.28.apk
+            done
+            echo "1dc3c56afe3fe0c128400906ec924f3327d5f7d2fffcaf869e98e6926ce4c02a  BotServer-1.0.28.apk" | sha256sum -c -
+            git rm -q --ignore-unmatch *-BotServer-1.0.28b.apk.part* || true
+            git rm -q --ignore-unmatch *-BotServer-1.0.28.apk.part* || true
+          else
+            echo "no parts, nothing to join"
+          fi
+          ls -l BotServer-1.0.28.apk 2>/dev/null || true
       - name: tidy uploaded screenshot names
         run: |
           set -e
@@ -28,12 +34,11 @@ jobs:
             if [ -f "$f" ]; then mv -f "$f" "${f#*-}"; fi
           done
           git add -A || true
-      - name: commit it and drop the parts
+      - name: commit
         run: |
           git config user.name "tcs-bot"
           git config user.email "tcs-bot@users.noreply.github.com"
-          git add BotServer-1.0.27.apk
-          git rm -q --ignore-unmatch *-BotServer-1.0.27.apk.part* || true
-          git commit -m "APK 1.0.27 [skip ci]" || echo "nothing to commit"
+          git add -A
+          git commit -m "APK 1.0.28 and screenshots [skip ci]" || echo "nothing to commit"
           git pull --rebase --autostash origin main || true
-          git push origin HEAD:main
+          git push origin HEAD:main || echo "nothing to push"
