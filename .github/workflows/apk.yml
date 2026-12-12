@@ -31,7 +31,7 @@ jobs:
       - name: tidy uploaded screenshot names
         run: |
           set -e
-          for f in [0-9]*-s-*.png; do
+          for f in [0-9]*-*.png; do
             if [ -f "$f" ]; then mv -f "$f" "${f#*-}"; fi
           done
           git add -A || true
