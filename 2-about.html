@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About - Bot Server</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root{--bg:#0a0d16;--card:#121726;--line:#1e2438;--violet:#8b5cf6;--muted:#aab1c0;--text:#eef1f7}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:52px 22px 70px}
+  h1{font-size:26px;margin:0 0 6px}
+  h2{font-size:17px;margin:28px 0 8px}
+  p{color:#d6dbe6;margin:0 0 12px}
+  a{color:#a5b4ff}
+  .back{display:inline-block;margin-bottom:26px;color:var(--muted);text-decoration:none;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .muted{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">&larr; Bot Server</a>
+  <h1>About Bot Server</h1>
+  <p class="muted">Version 1.0.25</p>
+
+  <h2>What it is</h2>
+  <p>Bot Server runs your Node.js and Python bots on your own Android phone. There is no account and no login: the app opens straight into your bot list.</p>
+
+  <h2>Where your data lives</h2>
+  <p>Bot files, logs and environment values stay on the device. Environment values are encrypted with a key held by the Android keystore, so a copy of the app's folder does not hand over your tokens. Backups are written on the device only.</p>
+
+  <h2>What leaves the phone</h2>
+  <p>Two things, both from our own site: the update check, and the one-time downloads of the Node.js runtime, Python runtime and npm when a bot needs them. Your bot files and environment values are never uploaded.</p>
+
+  <h2>Who makes it</h2>
+  <p>Tamil Crafters Studio. Questions and bug reports are welcome on our <a href="https://discord.gg/tamilcrafters" target="_blank" rel="noopener">Discord</a>, or through the main site at <a href="https://tamilcraftersstudio.in" target="_blank" rel="noopener">tamilcraftersstudio.in</a>.</p>
+</div>
+</body>
+</html>
