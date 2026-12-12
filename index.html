@@ -86,8 +86,10 @@
   .hero .wrap{position:relative; display:grid; gap:clamp(28px,4vw,56px); align-items:center;
     grid-template-columns:1fr}
   @media (min-width:900px){ .hero .wrap{grid-template-columns:1.02fr .98fr} }
-  .eyebrow{display:inline-block; font-size:12.5px; letter-spacing:.16em; text-transform:uppercase;
-    color:#a5b4ff; margin-bottom:14px}
+  .heromark{width:clamp(84px,9vw,116px); height:auto; display:block; margin:0 0 20px; border-radius:28%;
+    filter:drop-shadow(0 18px 34px rgba(139,92,246,.45))}
+  .rowsnote{color:var(--muted); font-size:14.5px; line-height:1.6; max-width:62em;
+    margin:clamp(16px,2.2vw,26px) 0 0}
   h1{font-size:clamp(30px,4.6vw,54px); line-height:1.06; letter-spacing:-.025em; margin:0 0 16px}
   .pitch{font-size:clamp(16px,1.6vw,18.5px); color:var(--soft); max-width:34em; margin:0 0 26px}
   .cta{display:flex; flex-wrap:wrap; align-items:center; gap:14px}
@@ -183,9 +185,9 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Android app</span>
-      <h1>Your bots, running on the phone in your pocket.</h1>
-      <p class="pitch">Bot Server runs Node.js and Python bots on the device itself. No login, no account, no server bill. Open the app, pick a script, and it runs while the phone is in your pocket.</p>
+      <img class="heromark" src="icon.png" width="512" height="512" alt="Bot Server">
+      <h1>Node.js and Python bots, on your phone.</h1>
+      <p class="pitch">Bot Server runs bots on the phone itself. Node.js 26.14.0 and Python 3.14.10 are built in, and ten more versions download inside the app. No account, no server.</p>
       <div class="cta">
         <a class="btn" id="dl" href="BotServer-1.0.28.apk" download>Download the APK</a>
         <span class="verline" id="dlmeta">Latest version 1.0.28 - Android 10 and newer</span>
@@ -198,16 +200,16 @@
 <section class="sect band alt" id="screens">
   <div class="wrap">
     <div class="sechead">
-      <h2>Six screens, one small app</h2>
-      <p>Everything a bot needs, and nothing it does not.</p>
+      <h2>What each screen does</h2>
+      <p>The bots list, Create, and seven tabs inside a bot: Overview, Console, Files, Environment, Network, Backups, Settings.</p>
     </div>
 
     <div class="row">
       <div class="shot"><div class="phone"><img src="s-bots.png" width="824" height="1830" alt="Bots list"></div></div>
       <div class="copy">
         <span class="kick">Bots</span>
-        <h3>Start, stop, watch</h3>
-        <p>Every bot with its runtime, uptime and memory. Start or stop one, open its console, or tap through to its files and settings.</p>
+        <h3>Start, stop, open</h3>
+        <p>Each card shows the runtime version, whether the bot is running, its uptime and its entry file. Start and Stop act on that bot; Console opens its output.</p>
       </div>
     </div>
 
@@ -215,8 +217,8 @@
       <div class="shot"><div class="phone"><img src="s-create.png" width="824" height="1830" alt="Create a bot"></div></div>
       <div class="copy">
         <span class="kick">Create</span>
-        <h3>A new bot in two steps</h3>
-        <p>Pick Node.js or Python, set the memory it may use, and point it at your script. The runtime is already on the phone.</p>
+        <h3>Two steps</h3>
+        <p>Pick Node.js or Python, set the memory limit, give it a name. Then import a zip or add files. The runtime is already on the phone.</p>
       </div>
     </div>
 
@@ -224,8 +226,8 @@
       <div class="shot"><div class="phone"><img src="s-console.png" width="824" height="1830" alt="Console"></div></div>
       <div class="copy">
         <span class="kick">Console</span>
-        <h3>See what it is doing</h3>
-        <p>Live output from the running bot, with restart and clear beside it, and a Copy button so you can paste the log into a chat when you need help.</p>
+        <h3>Live output</h3>
+        <p>The bot's stdout and stderr as it writes them. Restart and Clear sit above the log; Copy puts the log on the clipboard.</p>
       </div>
     </div>
 
@@ -233,8 +235,8 @@
       <div class="shot"><div class="phone"><img src="s-env.png" width="824" height="1830" alt="Environment"></div></div>
       <div class="copy">
         <span class="kick">Environment</span>
-        <h3>Secrets stay encrypted</h3>
-        <p>Tokens and keys are encrypted on the phone with a key from the Android keystore, and shown hidden on screen. They are never written into the bot's folder as plain text.</p>
+        <h3>Values are encrypted</h3>
+        <p>Each value is encrypted with a key from the Android keystore and kept in the app's private storage, not in the bot's folder. The screen shows them hidden; the bot reads the real value. SERVER_PORT and STARTUP_FILE are set by the app.</p>
       </div>
     </div>
 
@@ -242,8 +244,8 @@
       <div class="shot"><div class="phone"><img src="s-files.png" width="824" height="1830" alt="Files"></div></div>
       <div class="copy">
         <span class="kick">Files</span>
-        <h3>The bot's own folder</h3>
-        <p>Browse the files the bot can see, upload new ones, rename, zip or back the folder up in one tap.</p>
+        <h3>The bot's folder</h3>
+        <p>Browse the files the bot can see. Upload files or a zip, make folders, rename, delete, or download everything out.</p>
       </div>
     </div>
 
@@ -251,26 +253,28 @@
       <div class="shot"><div class="phone"><img src="s-settings.png" width="824" height="1830" alt="App settings"></div></div>
       <div class="copy">
         <span class="kick">Settings</span>
-        <h3>Make it behave how you want</h3>
-        <p>Light or dark, keeping bots alive in the background, and the update check that pulls new versions from this site.</p>
+        <h3>Theme, language, update</h3>
+        <p>Light or dark, Thanglish or English, the battery guide, and Check for updates, which reads version.json from this site.</p>
       </div>
     </div>
+
+    <p class="rowsnote">Network and Backups are two more tabs. Network shows the connection type, the phone's IP and the app's data use, and can check the runtime. Backups keeps three zips per bot on the phone.</p>
   </div>
 </section>
 
 <section class="sect" id="features">
   <div class="wrap">
     <div class="sechead">
-      <h2>Small app, everything it needs</h2>
-      <p>A runtime, a console, a file browser and a backup, without a laptop in the loop.</p>
+      <h2>What is in the app</h2>
+      <p>Runtimes, console, files, background running, two languages, updates.</p>
     </div>
     <div class="cards six">
-      <div class="card"><div class="ic">◆</div><b>Node.js and Python</b><span>A bundled runtime runs your script directly on the phone.</span></div>
-      <div class="card"><div class="ic">⌘</div><b>Console and restart</b><span>Live output, restart, clear, and copy the log when you need to share it.</span></div>
-      <div class="card"><div class="ic">▤</div><b>Files in the app</b><span>Browse, upload, rename, zip and back up the bot's own folder.</span></div>
-      <div class="card"><div class="ic">⚡</div><b>Keeps running</b><span>Bots keep going in the background, with a notification that says how many are up.</span></div>
-      <div class="card"><div class="ic">அ</div><b>English and Tamil</b><span>Both languages in the app, with Thanglish as the everyday voice.</span></div>
-      <div class="card"><div class="ic">↑</div><b>Updates from this site</b><span>New versions arrive through the app, from botserver.tamilcraftersstudio.in.</span></div>
+      <div class="card"><div class="ic">◆</div><b>Node.js and Python</b><span>Node.js 26.14.0 and Python 3.14.10 are built in. Ten more versions download inside the app.</span></div>
+      <div class="card"><div class="ic">⌘</div><b>Console</b><span>stdout and stderr as the bot writes them, with restart, clear and copy.</span></div>
+      <div class="card"><div class="ic">▤</div><b>Files</b><span>Upload, zip import, folders, rename, delete, download all.</span></div>
+      <div class="card"><div class="ic">⚡</div><b>Background running</b><span>A foreground service keeps bots up; the notification shows how many are running.</span></div>
+      <div class="card"><div class="ic">அ</div><b>Thanglish and English</b><span>Both languages, switched with the globe button in the header.</span></div>
+      <div class="card"><div class="ic">↑</div><b>Updates</b><span>The app reads version.json from this site and offers the new APK.</span></div>
     </div>
   </div>
 </section>
@@ -279,12 +283,12 @@
   <div class="wrap">
     <div class="sechead">
       <h2>No account, nothing to buy</h2>
-      <p>The app is the whole product. There is nothing to sign up for.</p>
+      <p>No login, no payment, no server.</p>
     </div>
     <div class="cards three">
-      <div class="card"><div class="ic">✓</div><b>No login</b><span>No email, no phone number, no account. The app opens straight into your bots.</span></div>
-      <div class="card"><div class="ic">✓</div><b>Free</b><span>No subscription and no paid service anywhere in the app.</span></div>
-      <div class="card"><div class="ic">✓</div><b>On your phone</b><span>Bot files, logs and backups stay in the app's storage on the device.</span></div>
+      <div class="card"><div class="ic">✓</div><b>No login</b><span>No email, no phone number, no account. The app opens on the bots list.</span></div>
+      <div class="card"><div class="ic">✓</div><b>Free</b><span>No subscription and no paid feature.</span></div>
+      <div class="card"><div class="ic">✓</div><b>On your phone</b><span>Bot files, logs and backups stay in the app's storage. Uninstalling removes them.</span></div>
     </div>
   </div>
 </section>
@@ -295,13 +299,13 @@
       <img src="icon.png" width="512" height="512" alt="">
       <div>
         <h3>Created by Tamil Crafters Studio</h3>
-        <p>We build small, free Android apps for people who would rather run things themselves. Bot Server is one of them.</p>
+        <p>Bot Server is made by Tamil Crafters Studio. Other apps are at tamilcraftersstudio.in.</p>
       </div>
     </div>
 
     <div class="get" id="get" style="margin-top:26px">
       <h2>Get Bot Server</h2>
-      <p>Android 10 and newer. The app updates itself from this site.</p>
+      <p>APK for Android 10 and newer. The app checks this site for updates.</p>
       <a class="btn" id="dl2" href="BotServer-1.0.28.apk" download>Download the APK</a>
       <div class="verline" id="dlmeta2">Latest version 1.0.28</div>
     </div>
