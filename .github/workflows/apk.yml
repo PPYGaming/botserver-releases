@@ -1,4 +1,5 @@
 name: build-apks
+# parts are uploaded with the web uploader, joined here, then removed
 on:
   push:
     paths:
