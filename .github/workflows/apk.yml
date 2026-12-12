@@ -34,6 +34,7 @@ jobs:
             set -- $pair
             if [ -f "$1" ]; then cp "$1" "$2"; fi
           done
+          git rm -r -q --ignore-unmatch .github/workflows/.github || true
           git rm -q --ignore-unmatch 1-index.html 2-about.html 3-privacy.html 4-icon.png 5-shot-bots.png 6-shot-settings.png 7-version.json || true
           git add -A icon.png shot-bots.png shot-settings.png || true
       - name: commit them
