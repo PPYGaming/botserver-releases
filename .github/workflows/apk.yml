@@ -10,41 +10,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: assemble the published APKs
+      - name: join the uploaded 1.0.25 parts
         run: |
           set -e
-          B=https://raw.githubusercontent.com/PPYGaming/Tamil-Crafters-Studio/main/botserver
-          curl -fsSL -o a0 "$B/1-BotServer-1.0.23.apk.part0"
-          curl -fsSL -o a1 "$B/2-BotServer-1.0.23.apk.part1"
-          curl -fsSL -o a2 "$B/3-BotServer-1.0.23.apk.part2"
-          curl -fsSL -o a3 "$B/4-BotServer-1.0.23.apk.part3"
-          cat a0 a1 a2 a3 > BotServer-1.0.23.apk
-          echo "cd82b8df91b013f38be36a5698d52df7a2c850c598e5c67dabdbac1879154a71  BotServer-1.0.23.apk" | sha256sum -c -
-          curl -fsSL -o b0 "$B/5-BotServer-1.0.24.apk.part0"
-          curl -fsSL -o b1 "$B/6-BotServer-1.0.24.apk.part1"
-          curl -fsSL -o b2 "$B/7-BotServer-1.0.24.apk.part2"
-          curl -fsSL -o b3 "$B/8-BotServer-1.0.24.apk.part3"
-          cat b0 b1 b2 b3 > BotServer-1.0.24.apk
-          echo "b2206eb7aad576e29988b03a4d2e06c69a1040fd32521c595afd6b51caa3a22b  BotServer-1.0.24.apk" | sha256sum -c -
-          rm -f a0 a1 a2 a3 b0 b1 b2 b3
-      - name: tidy the uploaded asset names
-        run: |
-          set -e
-          for pair in "4-icon.png icon.png" "5-shot-bots.png shot-bots.png" "6-shot-settings.png shot-settings.png"; do
-            set -- $pair
-            if [ -f "$1" ]; then cp "$1" "$2"; fi
+          : > BotServer-1.0.25.apk
+          for i in 0 1 2 3; do
+            f=$(ls *-BotServer-1.0.25.apk.part$i 2>/dev/null | head -1)
+            if [ -z "$f" ]; then echo "missing part $i"; exit 1; fi
+            cat "$f" >> BotServer-1.0.25.apk
           done
-          git rm -r -q --ignore-unmatch .github/workflows/.github || true
-          git rm -q --ignore-unmatch 20-BotServer-1.0.25.apk.part0 21-BotServer-1.0.25.apk.part1 || true
-          for f in [0-9]*-s-*.png; do
-            if [ -f "$f" ]; then mv -f "$f" "${f#*-}"; fi
-          done
-          git rm -q --ignore-unmatch 1-index.html 2-about.html 3-privacy.html 4-icon.png 5-shot-bots.png 6-shot-settings.png 7-version.json || true
-          git add -A || true
-      - name: commit them
+          echo "3c0aef03521cee6fba1c6d6a283a1d3e64e6c23d1484d559c482882da9da4050  BotServer-1.0.25.apk" | sha256sum -c -
+          ls -l BotServer-1.0.25.apk
+      - name: commit it and drop the parts
         run: |
           git config user.name "tcs-bot"
           git config user.email "tcs-bot@users.noreply.github.com"
-          git add -A
-          git commit -m "APKs, plain asset names [skip ci]" || echo "nothing to commit"
+          git add BotServer-1.0.25.apk
+          git rm -q --ignore-unmatch *-BotServer-1.0.25.apk.part* || true
+          git commit -m "APK 1.0.25 [skip ci]" || echo "nothing to commit"
           git push || echo "nothing to push"
