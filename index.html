@@ -6,6 +6,7 @@
 <title>Bot Server - run bots on your phone</title>
 <meta name="description" content="Bot Server runs Node.js and Python bots on your own Android phone. No login, no account, no server bill.">
 <link rel="icon" href="icon.png">
+<noscript><style>.boot{display:none}</style></noscript>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bot Server">
 <meta property="og:title" content="Bot Server - run bots on your own phone">
@@ -26,6 +27,32 @@
     --muted:#aab1c0; --soft:#c3c9d6; --text:#eef1f7;
     --wide:1120px;
   }
+  /* Loading screen: the app mark, then the page. Fixed, so it cannot move any layout. */
+  .boot{
+    position:fixed; inset:0; z-index:9999;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--bg);
+    opacity:1; transition:opacity .26s ease;
+  }
+  .boot.out{opacity:0}
+  .boot-mark{position:relative; display:grid; place-items:center}
+  .boot-mark img{
+    width:76px; height:76px; border-radius:19px; display:block;
+    box-shadow:0 16px 44px rgba(139,92,246,.34);
+    animation:bootpop .5s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .boot-ring{
+    position:absolute; width:76px; height:76px; border-radius:19px;
+    animation:bootring 1.05s ease-out infinite;
+  }
+  @keyframes bootpop{from{opacity:0;transform:scale(.84)}to{opacity:1;transform:scale(1)}}
+  @keyframes bootring{
+    0%{box-shadow:0 0 0 0 rgba(139,92,246,.55)}
+    70%{box-shadow:0 0 0 17px rgba(139,92,246,0)}
+    100%{box-shadow:0 0 0 0 rgba(139,92,246,0)}
+  }
+  @media (prefers-reduced-motion: reduce){ .boot{display:none} }
+  @media (max-width:520px){ .boot-mark img,.boot-ring{width:68px;height:68px;border-radius:17px} }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   html,body{margin:0}
@@ -135,6 +162,10 @@
 </style>
 </head>
 <body>
+
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-mark"><span class="boot-ring"></span><img src="icon.png" alt=""></div>
+</div>
 
 <header class="nav">
   <div class="wrap">
@@ -295,6 +326,30 @@
     <a href="https://tamilcraftersstudio.in" target="_blank" rel="noopener">tamilcraftersstudio.in</a>
   </div>
 </footer>
+
+<script>
+// Loading screen: the mark plays once, the page reveals as soon as it is ready, and it is gone
+// within a second whatever happens. Fixed overlay, so nothing on the page can shift.
+(function () {
+  var b = document.getElementById('boot');
+  if (!b) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    b.parentNode.removeChild(b); return;
+  }
+  var t0 = Date.now(), MIN = 560, gone = false;
+  function hide() {
+    if (gone) return; gone = true;
+    var wait = Math.max(0, MIN - (Date.now() - t0));
+    setTimeout(function () {
+      b.className = 'boot out';
+      setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 300);
+    }, wait);
+  }
+  if (document.readyState === 'complete') hide();
+  else window.addEventListener('load', hide);
+  setTimeout(hide, 740);   // hard cap: the fade starts by 740ms, so it is gone by about one second
+})();
+</script>
 
 <script>
 // Both download buttons follow version.json, so a publish needs no page edit.
