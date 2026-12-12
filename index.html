@@ -4,189 +4,297 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bot Server - run bots on your phone</title>
-<meta name="description" content="Bot Server hosts Node.js and Python bots on your own Android phone. No login, no account, no cloud bill.">
+<meta name="description" content="Bot Server runs Node.js and Python bots on your own Android phone. No login, no account, no server bill.">
 <link rel="icon" href="icon.png">
 <style>
   :root{
-    --bg:#0a0d16; --card:#121726; --line:#1e2438;
+    --bg:#0a0d16; --bg2:#0e1322; --card:#121726; --line:#1e2438;
     --violet:#8b5cf6; --blue:#6b7bff; --accent:#c084fc;
-    --muted:#aab1c0; --text:#eef1f7;
+    --muted:#aab1c0; --soft:#c3c9d6; --text:#eef1f7;
+    --wide:1120px;
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   html,body{margin:0}
   body{
     background:var(--bg); color:var(--text);
-    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    -webkit-font-smoothing:antialiased;
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
   }
-  .glow{
-    position:fixed; inset:-30% 0 auto 0; height:60vh; pointer-events:none;
-    background:radial-gradient(60% 60% at 50% 0%, rgba(139,92,246,.28), transparent 70%);
-  }
-  .wrap{position:relative; max-width:940px; margin:0 auto; padding:56px 22px 72px}
-  header{display:flex; align-items:center; gap:18px; margin-bottom:44px}
-  header img{width:76px; height:76px; border-radius:19px; box-shadow:0 12px 34px rgba(107,123,255,.25)}
-  h1{font-size:30px; line-height:1.15; margin:0 0 4px; letter-spacing:-.01em}
-  .tag{margin:0; color:var(--muted); font-size:15px}
-  h2{font-size:19px; margin:0 0 12px; letter-spacing:-.01em}
-  .lead{font-size:18px; color:#d6dbe6; max-width:34em; margin:0 0 34px}
-  .shots{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin:0 0 40px}
-  .shots img{width:100%; border-radius:18px; border:1px solid var(--line); display:block}
-  .screens{display:grid; grid-template-columns:1fr; gap:26px 26px; margin:0 0 54px}
-  .screen{display:grid; grid-template-columns:112px 1fr; gap:18px; align-items:start}
-  .shot img{width:100%; display:block; border-radius:12px; border:1px solid var(--line);
-    box-shadow:0 16px 34px -20px rgba(0,0,0,.8)}
-  .kick{display:inline-block; font-size:11px; letter-spacing:.16em; text-transform:uppercase;
-    color:#a5b4ff; margin-bottom:6px}
-  .screen h3{margin:0 0 7px; font-size:16.5px; line-height:1.3; letter-spacing:-.01em}
-  .screen p{margin:0; color:#c3c9d6; font-size:14px; line-height:1.6}
-  @media (min-width:820px){
-    .screens{grid-template-columns:1fr 1fr; gap:30px 28px}
-    .screen{grid-template-columns:120px 1fr}
-  }
-  @media (max-width:520px){
-    .screens{gap:24px}
-    .screen{grid-template-columns:96px 1fr; gap:14px}
-    .screen h3{font-size:15.5px}
-    .screen p{font-size:13.5px}
-  }
-  .feats{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:0 0 44px}
-  .feat{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px}
-  .feat b{display:block; font-size:15px; margin-bottom:4px}
-  .feat span{color:var(--muted); font-size:14.5px}
-  .links{display:grid; grid-template-columns:1fr; gap:14px; margin:44px 0 0}
-  @media (min-width:620px){ .links{grid-template-columns:1fr 1fr; gap:16px} }
+  img{max-width:100%}
+  a{color:inherit}
+  .wrap{width:100%; max-width:var(--wide); margin:0 auto; padding:0 clamp(18px,4vw,40px)}
+  .band{border-top:1px solid var(--line)}
+  .band.alt{background:linear-gradient(180deg,rgba(18,23,38,.65),rgba(10,13,22,0))}
+
+  /* top nav */
+  .nav{position:sticky; top:0; z-index:20; backdrop-filter:blur(14px);
+    background:rgba(10,13,22,.78); border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex; align-items:center; gap:14px; height:64px}
+  .nav img{width:34px; height:34px; border-radius:10px}
+  .nav b{font-size:15.5px; letter-spacing:-.01em}
+  .nav nav{margin-left:auto; display:none; gap:26px; font-size:14.5px; color:var(--muted)}
+  .nav nav a{text-decoration:none}
+  .nav nav a:hover{color:var(--text)}
+  @media (min-width:760px){ .nav nav{display:flex} }
+
+  /* hero */
+  .hero{position:relative; padding:clamp(40px,6vw,86px) 0 clamp(36px,5vw,72px)}
+  .hero:before{content:""; position:absolute; inset:-20% -10% auto; height:70%;
+    background:radial-gradient(55% 60% at 30% 0%, rgba(139,92,246,.22), transparent 70%); pointer-events:none}
+  .hero .wrap{position:relative; display:grid; gap:clamp(28px,4vw,56px); align-items:center;
+    grid-template-columns:1fr}
+  @media (min-width:900px){ .hero .wrap{grid-template-columns:1.02fr .98fr} }
+  .eyebrow{display:inline-block; font-size:12.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:#a5b4ff; margin-bottom:14px}
+  h1{font-size:clamp(30px,4.6vw,54px); line-height:1.06; letter-spacing:-.025em; margin:0 0 16px}
+  .pitch{font-size:clamp(16px,1.6vw,18.5px); color:var(--soft); max-width:34em; margin:0 0 26px}
+  .cta{display:flex; flex-wrap:wrap; align-items:center; gap:14px}
+  .btn{display:inline-block; padding:15px 30px; border-radius:999px; text-decoration:none; font-weight:650;
+    background:linear-gradient(135deg,var(--violet),var(--blue)); color:#fff;
+    box-shadow:0 16px 38px -14px rgba(139,92,246,.7)}
+  .btn:hover{filter:brightness(1.06)}
+  .verline{color:var(--muted); font-size:13.5px}
+
+  /* phone frame */
+  .phone{width:100%; max-width:300px; margin:0 auto; border-radius:34px; overflow:hidden;
+    border:1px solid rgba(255,255,255,.14); background:#070a12;
+    box-shadow:0 40px 90px -34px rgba(0,0,0,.9), 0 0 0 8px rgba(255,255,255,.03)}
+  .phone img{display:block; width:100%}
+  .hero .phone{max-width:320px}
+
+  /* section headings */
+  .sechead{max-width:44rem; margin:0 auto clamp(30px,4vw,46px); text-align:center}
+  .sechead h2{font-size:clamp(24px,3.2vw,38px); line-height:1.14; letter-spacing:-.02em; margin:0 0 12px}
+  .sechead p{color:var(--soft); font-size:clamp(15px,1.4vw,17px); margin:0}
+  .sect{padding:clamp(46px,6vw,84px) 0}
+
+  /* alternating screen blocks */
+  .row{display:grid; gap:clamp(24px,4vw,56px); align-items:center; padding:clamp(24px,3.4vw,44px) 0}
+  @media (min-width:720px){ .row{grid-template-columns:minmax(220px,300px) 1fr} .row.rev .shot{order:2} }
+  .row + .row{border-top:1px solid rgba(255,255,255,.06)}
+  .shot .phone{max-width:260px}
+  .row .copy .kick{display:inline-block; font-size:11.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:#a5b4ff; margin-bottom:9px}
+  .row .copy h3{font-size:clamp(19px,2.2vw,26px); line-height:1.22; letter-spacing:-.02em; margin:0 0 10px}
+  .row .copy p{margin:0; color:var(--soft); font-size:15.5px; max-width:34em}
+
+  /* feature + trust cards */
+  .cards{display:grid; gap:16px; grid-template-columns:1fr}
+  @media (min-width:620px){ .cards{grid-template-columns:repeat(2,1fr)} }
+  @media (min-width:980px){ .cards.three{grid-template-columns:repeat(3,1fr)} .cards.six{grid-template-columns:repeat(3,1fr)} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px}
+  .card b{display:block; font-size:16px; margin-bottom:6px; letter-spacing:-.01em}
+  .card span{color:var(--muted); font-size:14.5px}
+  .card .ic{width:38px; height:38px; border-radius:11px; display:grid; place-items:center; margin-bottom:14px;
+    background:linear-gradient(150deg,rgba(139,92,246,.3),rgba(107,123,255,.14)); color:#cfc8ff}
+  .trust .card{text-align:center; padding:26px 20px}
+  .trust .card .ic{margin:0 auto 12px}
+
+  /* created by */
+  .maker{display:grid; gap:22px; align-items:center; padding:clamp(30px,4vw,46px); border-radius:22px;
+    background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(107,123,255,.06)); border:1px solid var(--line)}
+  @media (min-width:760px){ .maker{grid-template-columns:auto 1fr} }
+  .maker img{width:64px; height:64px; border-radius:18px}
+  .maker h3{margin:0 0 6px; font-size:19px}
+  .maker p{margin:0; color:var(--soft); font-size:15px}
+
+  /* download + links */
+  .get{padding:clamp(30px,4vw,52px) clamp(20px,4vw,44px); border-radius:22px; text-align:center;
+    background:linear-gradient(180deg,#141a2e,#0f1424); border:1px solid var(--line)}
+  .get h2{margin:0 0 8px; font-size:clamp(22px,2.6vw,30px); letter-spacing:-.02em}
+  .get p{margin:0 0 20px; color:var(--muted); font-size:14.5px}
+  .get .verline{margin-top:14px}
+  .links{display:grid; gap:14px; margin-top:18px}
+  @media (min-width:620px){ .links{grid-template-columns:1fr 1fr} }
   .linkcard{display:flex; align-items:center; gap:14px; padding:16px 18px; border-radius:16px;
-    background:var(--card); border:1px solid var(--line); text-decoration:none; color:var(--text);
-    transition:border-color .18s ease, transform .18s ease}
+    background:var(--card); border:1px solid var(--line); text-decoration:none; transition:border-color .18s, transform .18s}
   .linkcard:hover{border-color:rgba(139,92,246,.55); transform:translateY(-1px)}
   .lico{width:38px; height:38px; border-radius:11px; flex:0 0 auto; display:grid; place-items:center;
     background:linear-gradient(150deg,rgba(139,92,246,.28),rgba(107,123,255,.14)); color:#c9c2ff}
-  .ltxt b{display:block; font-size:15px; font-weight:600; letter-spacing:-.01em}
+  .ltxt b{display:block; font-size:15px}
   .ltxt i{display:block; font-style:normal; color:var(--muted); font-size:13px; margin-top:2px}
-  .get{background:linear-gradient(180deg,#141a2e,#0f1424); border:1px solid var(--line); border-radius:20px; padding:26px 24px; text-align:center}
-  .btn{
-    display:inline-block; margin:6px 0 10px; padding:15px 30px; border-radius:999px;
-    background:linear-gradient(135deg,var(--violet),var(--blue)); color:#fff; font-weight:650;
-    text-decoration:none; font-size:16.5px; box-shadow:0 14px 34px rgba(139,92,246,.35);
-  }
-  .btn:hover{filter:brightness(1.06)}
-  .meta{color:var(--muted); font-size:13.5px; margin:0}
-  .meta code{color:#cfd3dc; font-size:12.5px}
-  .fine{color:#6f7789; font-size:12.5px; margin-top:16px}
+
+  footer{padding:36px 0 56px; color:var(--muted); font-size:13.5px}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center}
+  footer a{text-decoration:none; color:var(--muted)}
+  footer a:hover{color:var(--text)}
 </style>
 </head>
 <body>
-<div class="glow"></div>
-<div class="wrap">
 
-  <header>
-    <img src="icon.png" alt="Bot Server icon">
+<header class="nav">
+  <div class="wrap">
+    <img src="icon.png" alt="">
+    <b>Bot Server</b>
+    <nav>
+      <a href="#screens">Screens</a>
+      <a href="#features">Features</a>
+      <a href="#get">Download</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
     <div>
-      <h1>Bot Server</h1>
-      <p class="tag">Run your bots on your own phone</p>
+      <span class="eyebrow">Android app</span>
+      <h1>Your bots, running on the phone in your pocket.</h1>
+      <p class="pitch">Bot Server runs Node.js and Python bots on the device itself. No login, no account, no server bill. Open the app, pick a script, and it runs while the phone is in your pocket.</p>
+      <div class="cta">
+        <a class="btn" id="dl" href="BotServer-1.0.28.apk" download>Download the APK</a>
+        <span class="verline" id="dlmeta">Latest version 1.0.28 - Android 10 and newer</span>
+      </div>
     </div>
-  </header>
+    <div class="phone"><img src="s-bots.png" alt="Bot Server bots list"></div>
+  </div>
+</section>
 
-  <p class="lead">A small Android app that runs Node.js and Python bots on the device in your pocket. No login, no account, no server bill - your bot files stay on the phone.</p>
+<section class="sect band alt" id="screens">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Six screens, one small app</h2>
+      <p>Everything a bot needs, and nothing it does not.</p>
+    </div>
 
-  <section class="screens">
-    <article class="screen">
-      <div class="shot"><img src="s-bots.png" alt="Bots list"></div>
-      <div class="sdesc">
+    <div class="row">
+      <div class="shot"><div class="phone"><img src="s-bots.png" alt="Bots list"></div></div>
+      <div class="copy">
         <span class="kick">Bots</span>
         <h3>Start, stop, watch</h3>
         <p>Every bot with its runtime, uptime and memory. Start or stop one, open its console, or tap through to its files and settings.</p>
       </div>
-    </article>
-    <article class="screen">
-      <div class="shot"><img src="s-create.png" alt="Create a bot"></div>
-      <div class="sdesc">
+    </div>
+
+    <div class="row rev">
+      <div class="shot"><div class="phone"><img src="s-create.png" alt="Create a bot"></div></div>
+      <div class="copy">
         <span class="kick">Create</span>
         <h3>A new bot in two steps</h3>
         <p>Pick Node.js or Python, set the memory it may use, and point it at your script. The runtime is already on the phone.</p>
       </div>
-    </article>
-    <article class="screen">
-      <div class="shot"><img src="s-console.png" alt="Console"></div>
-      <div class="sdesc">
+    </div>
+
+    <div class="row">
+      <div class="shot"><div class="phone"><img src="s-console.png" alt="Console"></div></div>
+      <div class="copy">
         <span class="kick">Console</span>
         <h3>See what it is doing</h3>
-        <p>Live output from the running bot, with restart and clear next to it. No cable, no laptop, no terminal app.</p>
+        <p>Live output from the running bot, with restart and clear beside it, and a Copy button so you can paste the log into a chat when you need help.</p>
       </div>
-    </article>
-    <article class="screen">
-      <div class="shot"><img src="s-env.png" alt="Environment"></div>
-      <div class="sdesc">
+    </div>
+
+    <div class="row rev">
+      <div class="shot"><div class="phone"><img src="s-env.png" alt="Environment"></div></div>
+      <div class="copy">
         <span class="kick">Environment</span>
         <h3>Secrets stay encrypted</h3>
-        <p>Tokens and keys are stored encrypted on the phone and shown hidden on screen. They never sit in the bot's folder as plain text.</p>
+        <p>Tokens and keys are encrypted on the phone with a key from the Android keystore, and shown hidden on screen. They are never written into the bot's folder as plain text.</p>
       </div>
-    </article>
-    <article class="screen">
-      <div class="shot"><img src="s-files.png" alt="Files"></div>
-      <div class="sdesc">
+    </div>
+
+    <div class="row">
+      <div class="shot"><div class="phone"><img src="s-files.png" alt="Files"></div></div>
+      <div class="copy">
         <span class="kick">Files</span>
         <h3>The bot's own folder</h3>
         <p>Browse the files the bot can see, upload new ones, rename, zip or back the folder up in one tap.</p>
       </div>
-    </article>
-    <article class="screen">
-      <div class="shot"><img src="s-settings.png" alt="App settings"></div>
-      <div class="sdesc">
+    </div>
+
+    <div class="row rev">
+      <div class="shot"><div class="phone"><img src="s-settings.png" alt="App settings"></div></div>
+      <div class="copy">
         <span class="kick">Settings</span>
         <h3>Make it behave how you want</h3>
         <p>Light or dark, keeping bots alive in the background, and the update check that pulls new versions from this site.</p>
       </div>
-    </article>
-  </section>
-
-  <h2>What it does</h2>
-  <div class="feats">
-    <div class="feat"><b>Node.js and Python, on device</b><span>A bundled runtime runs your script without a PC in the loop.</span></div>
-    <div class="feat"><b>Environment values, encrypted</b><span>Tokens and keys are stored encrypted on the phone with a key from the Android keystore.</span></div>
-    <div class="feat"><b>Your files stay yours</b><span>Bot files live in the app's own storage. Nothing is uploaded to us.</span></div>
-    <div class="feat"><b>Honest notification</b><span>The notification says how many bots are running, or that none are. Nothing else.</span></div>
-    <div class="feat"><b>Two languages</b><span>English and Tamil, with Thanglish as the default voice.</span></div>
-    <div class="feat"><b>Free, no account</b><span>No sign-in, no subscription, no paid service anywhere in the app.</span></div>
+    </div>
   </div>
+</section>
 
-  <div class="get" id="get">
-    <h2>Get Bot Server</h2>
-    <a class="btn" id="dl" href="BotServer-1.0.27.apk" download>Download the APK</a>
-    <p class="meta" id="dlmeta">Latest version 1.0.27 - Android 10 and newer</p>
+<section class="sect" id="features">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Small app, everything it needs</h2>
+      <p>A runtime, a console, a file browser and a backup, without a laptop in the loop.</p>
+    </div>
+    <div class="cards six">
+      <div class="card"><div class="ic">◆</div><b>Node.js and Python</b><span>A bundled runtime runs your script directly on the phone.</span></div>
+      <div class="card"><div class="ic">⌘</div><b>Console and restart</b><span>Live output, restart, clear, and copy the log when you need to share it.</span></div>
+      <div class="card"><div class="ic">▤</div><b>Files in the app</b><span>Browse, upload, rename, zip and back up the bot's own folder.</span></div>
+      <div class="card"><div class="ic">⚡</div><b>Keeps running</b><span>Bots keep going in the background, with a notification that says how many are up.</span></div>
+      <div class="card"><div class="ic">அ</div><b>English and Tamil</b><span>Both languages in the app, with Thanglish as the everyday voice.</span></div>
+      <div class="card"><div class="ic">↑</div><b>Updates from this site</b><span>New versions arrive through the app, from botserver.tamilcraftersstudio.in.</span></div>
+    </div>
   </div>
+</section>
 
-  <section class="links">
-    <a class="linkcard" href="https://discord.gg/tamilcrafters" target="_blank" rel="noopener">
-      <span class="lico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19.3 5.3A16.9 16.9 0 0 0 15.1 4l-.3.6a12.5 12.5 0 0 1 3.7 1.9 12 12 0 0 0-10.9 0A12.6 12.6 0 0 1 11.2 4.6L11 4a16.9 16.9 0 0 0-4.3 1.3C4 9 3.3 12.6 3.6 16.2a17 17 0 0 0 5.2 2.6l.7-1.1c-.6-.2-1.2-.5-1.8-.9l.4-.3a12.1 12.1 0 0 0 10.4 0l.4.3c-.6.4-1.2.7-1.8.9l.7 1.1a17 17 0 0 0 5.2-2.6c.4-4.2-.6-7.8-2.7-11zM9.7 14.2c-.8 0-1.5-.7-1.5-1.6s.7-1.6 1.5-1.6 1.5.7 1.5 1.6-.7 1.6-1.5 1.6zm4.6 0c-.8 0-1.5-.7-1.5-1.6s.7-1.6 1.5-1.6 1.5.7 1.5 1.6-.7 1.6-1.5 1.6z"/></svg>
-      </span>
-      <span class="ltxt"><b>Discord</b><i>Bugs, questions and new builds</i></span>
-    </a>
-    <a class="linkcard" href="https://tamilcraftersstudio.in" target="_blank" rel="noopener">
-      <span class="lico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3.2c2.4 2.5 3.6 5.6 3.6 8.8s-1.2 6.3-3.6 8.8c-2.4-2.5-3.6-5.6-3.6-8.8S9.6 5.7 12 3.2z"/></svg>
-      </span>
-      <span class="ltxt"><b>Tamil Crafters Studio</b><i>Our other apps and projects</i></span>
-    </a>
-  </section>
-  <p class="fine">Built by Tamil Crafters Studio. Install from this page; the app updates itself from this same site.</p>
-</div>
+<section class="sect band alt trust">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>No account, nothing to buy</h2>
+      <p>The app is the whole product. There is nothing to sign up for.</p>
+    </div>
+    <div class="cards three">
+      <div class="card"><div class="ic">✓</div><b>No login</b><span>No email, no phone number, no account. The app opens straight into your bots.</span></div>
+      <div class="card"><div class="ic">✓</div><b>Free</b><span>No subscription and no paid service anywhere in the app.</span></div>
+      <div class="card"><div class="ic">✓</div><b>On your phone</b><span>Bot files, logs and backups stay in the app's storage on the device.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap">
+    <div class="maker">
+      <img src="icon.png" alt="">
+      <div>
+        <h3>Created by Tamil Crafters Studio</h3>
+        <p>We build small, free Android apps for people who would rather run things themselves. Bot Server is one of them.</p>
+      </div>
+    </div>
+
+    <div class="get" id="get" style="margin-top:26px">
+      <h2>Get Bot Server</h2>
+      <p>Android 10 and newer. The app updates itself from this site.</p>
+      <a class="btn" id="dl2" href="BotServer-1.0.28.apk" download>Download the APK</a>
+      <div class="verline" id="dlmeta2">Latest version 1.0.28</div>
+    </div>
+
+    <div class="links">
+      <a class="linkcard" href="https://discord.gg/tamilcrafters" target="_blank" rel="noopener">
+        <span class="lico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19.3 5.3A16.9 16.9 0 0 0 15.1 4l-.3.6a12.5 12.5 0 0 1 3.7 1.9 12 12 0 0 0-10.9 0A12.6 12.6 0 0 1 11.2 4.6L11 4a16.9 16.9 0 0 0-4.3 1.3C4 9 3.3 12.6 3.6 16.2a17 17 0 0 0 5.2 2.6l.7-1.1c-.6-.2-1.2-.5-1.8-.9l.4-.3a12.1 12.1 0 0 0 10.4 0l.4.3c-.6.4-1.2.7-1.8.9l.7 1.1a17 17 0 0 0 5.2-2.6c.4-4.2-.6-7.8-2.7-11zM9.7 14.2c-.8 0-1.5-.7-1.5-1.6s.7-1.6 1.5-1.6 1.5.7 1.5 1.6-.7 1.6-1.5 1.6zm4.6 0c-.8 0-1.5-.7-1.5-1.6s.7-1.6 1.5-1.6 1.5.7 1.5 1.6-.7 1.6-1.5 1.6z"/></svg></span>
+        <span class="ltxt"><b>Discord</b><i>Bugs, questions and new builds</i></span>
+      </a>
+      <a class="linkcard" href="https://tamilcraftersstudio.in" target="_blank" rel="noopener">
+        <span class="lico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3.2c2.4 2.5 3.6 5.6 3.6 8.8s-1.2 6.3-3.6 8.8c-2.4-2.5-3.6-5.6-3.6-8.8S9.6 5.7 12 3.2z"/></svg></span>
+        <span class="ltxt"><b>Tamil Crafters Studio</b><i>Our other apps and projects</i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Built by Tamil Crafters Studio.</span>
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://tamilcraftersstudio.in" target="_blank" rel="noopener">tamilcraftersstudio.in</a>
+  </div>
+</footer>
 
 <script>
-// The download button always points at whatever version.json lists, so a publish needs no page edit.
+// Both download buttons follow version.json, so a publish needs no page edit.
 (async function () {
-  var link = document.getElementById('dl');
-  var meta = document.getElementById('dlmeta');
+  var links = [document.getElementById('dl'), document.getElementById('dl2')];
+  var metas = [document.getElementById('dlmeta'), document.getElementById('dlmeta2')];
   try {
     var r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) return;
     var f = await r.json();
     var url = f.apk || (f.parts && f.parts.length ? f.parts[0] : '');
     if (!url) return;
-    link.href = url;
-    var size = '';
+    links.forEach(function (a) { if (a) a.href = url; });
     var n = f.parts && f.parts.length ? f.sizes.reduce(function (a, b) { return a + b; }, 0) : 0;
     if (!n) {
       try {
@@ -195,8 +303,9 @@
         if (len) n = parseInt(len, 10);
       } catch (e) {}
     }
-    if (n) size = ' - ' + (n / 1048576).toFixed(1) + ' MB';
-    meta.textContent = 'Latest version ' + f.versionName + size + ' - Android 10 and newer';
+    var size = n ? ' - ' + (n / 1048576).toFixed(1) + ' MB' : '';
+    if (metas[0]) metas[0].textContent = 'Latest version ' + f.versionName + size + ' - Android 10 and newer';
+    if (metas[1]) metas[1].textContent = 'Latest version ' + f.versionName + size;
   } catch (e) {}
 })();
 </script>
