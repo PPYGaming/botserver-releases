@@ -1,5 +1,7 @@
 name: build-apks
-# parts are uploaded with the web uploader, joined here, then removed
+# parts are uploaded with the web uploader, joined here, then removed.
+# The web uploader prefixes every uploaded file with a counter (1-, 2-, ...), so the tidy
+# step below strips that prefix from screenshots and other images.
 on:
   push:
     paths:
