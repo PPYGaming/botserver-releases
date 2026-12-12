@@ -10,22 +10,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: join the uploaded 1.0.26 parts
+      - name: join the uploaded 1.0.27 parts
         run: |
           set -e
-          : > BotServer-1.0.26.apk
+          : > BotServer-1.0.27.apk
           for i in 0 1 2 3; do
-            f=$(ls *-BotServer-1.0.26.apk.part$i 2>/dev/null | head -1)
+            f=$(ls *-BotServer-1.0.27.apk.part$i 2>/dev/null | head -1)
             if [ -z "$f" ]; then echo "missing part $i"; exit 1; fi
-            cat "$f" >> BotServer-1.0.26.apk
+            cat "$f" >> BotServer-1.0.27.apk
           done
-          echo "35ce190f6459b31a646d7122160173c78883ee7d23a86ef6029068c9791b0dbd  BotServer-1.0.26.apk" | sha256sum -c -
-          ls -l BotServer-1.0.26.apk
+          echo "f9f56d1bd8420a7389ddb5246452651d40b7cd8070578a19dead0adbf3d70877  BotServer-1.0.27.apk" | sha256sum -c -
+          ls -l BotServer-1.0.27.apk
+      - name: tidy uploaded screenshot names
+        run: |
+          set -e
+          for f in [0-9]*-s-*.png; do
+            if [ -f "$f" ]; then mv -f "$f" "${f#*-}"; fi
+          done
+          git add -A || true
       - name: commit it and drop the parts
         run: |
           git config user.name "tcs-bot"
           git config user.email "tcs-bot@users.noreply.github.com"
-          git add BotServer-1.0.26.apk
-          git rm -q --ignore-unmatch *-BotServer-1.0.26.apk.part* || true
-          git commit -m "APK 1.0.26 [skip ci]" || echo "nothing to commit"
+          git add BotServer-1.0.27.apk
+          git rm -q --ignore-unmatch *-BotServer-1.0.27.apk.part* || true
+          git commit -m "APK 1.0.27 [skip ci]" || echo "nothing to commit"
           git push || echo "nothing to push"
