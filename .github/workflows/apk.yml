@@ -35,8 +35,12 @@ jobs:
             if [ -f "$1" ]; then cp "$1" "$2"; fi
           done
           git rm -r -q --ignore-unmatch .github/workflows/.github || true
+          git rm -q --ignore-unmatch 20-BotServer-1.0.25.apk.part0 21-BotServer-1.0.25.apk.part1 || true
+          for f in [0-9]*-s-*.png; do
+            if [ -f "$f" ]; then mv -f "$f" "${f#*-}"; fi
+          done
           git rm -q --ignore-unmatch 1-index.html 2-about.html 3-privacy.html 4-icon.png 5-shot-bots.png 6-shot-settings.png 7-version.json || true
-          git add -A icon.png shot-bots.png shot-settings.png || true
+          git add -A || true
       - name: commit them
         run: |
           git config user.name "tcs-bot"
