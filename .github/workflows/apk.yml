@@ -35,4 +35,5 @@ jobs:
           git add BotServer-1.0.27.apk
           git rm -q --ignore-unmatch *-BotServer-1.0.27.apk.part* || true
           git commit -m "APK 1.0.27 [skip ci]" || echo "nothing to commit"
-          git push || echo "nothing to push"
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
