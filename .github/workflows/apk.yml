@@ -1,0 +1,37 @@
+name: build-apks
+on:
+  push:
+    paths:
+      - '.github/workflows/apk.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: assemble the published APKs
+        run: |
+          set -e
+          B=https://raw.githubusercontent.com/PPYGaming/Tamil-Crafters-Studio/main/botserver
+          curl -fsSL -o a0 "$B/1-BotServer-1.0.23.apk.part0"
+          curl -fsSL -o a1 "$B/2-BotServer-1.0.23.apk.part1"
+          curl -fsSL -o a2 "$B/3-BotServer-1.0.23.apk.part2"
+          curl -fsSL -o a3 "$B/4-BotServer-1.0.23.apk.part3"
+          cat a0 a1 a2 a3 > BotServer-1.0.23.apk
+          echo "cd82b8df91b013f38be36a5698d52df7a2c850c598e5c67dabdbac1879154a71  BotServer-1.0.23.apk" | sha256sum -c -
+          curl -fsSL -o b0 "$B/5-BotServer-1.0.24.apk.part0"
+          curl -fsSL -o b1 "$B/6-BotServer-1.0.24.apk.part1"
+          curl -fsSL -o b2 "$B/7-BotServer-1.0.24.apk.part2"
+          curl -fsSL -o b3 "$B/8-BotServer-1.0.24.apk.part3"
+          cat b0 b1 b2 b3 > BotServer-1.0.24.apk
+          echo "b2206eb7aad576e29988b03a4d2e06c69a1040fd32521c595afd6b51caa3a22b  BotServer-1.0.24.apk" | sha256sum -c -
+          rm -f a0 a1 a2 a3 b0 b1 b2 b3
+          ls -l BotServer-1.0.2*.apk
+      - name: commit them
+        run: |
+          git config user.name "tcs-bot"
+          git config user.email "tcs-bot@users.noreply.github.com"
+          git add BotServer-1.0.23.apk BotServer-1.0.24.apk
+          git commit -m "APK 1.0.24 and 1.0.23 [skip ci]"
+          git push
