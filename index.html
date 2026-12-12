@@ -32,6 +32,11 @@
   .lead{font-size:18px; color:#d6dbe6; max-width:34em; margin:0 0 34px}
   .shots{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin:0 0 40px}
   .shots img{width:100%; border-radius:18px; border:1px solid var(--line); display:block}
+  .screens{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px 18px; margin:0 0 44px}
+  .screens figure{margin:0}
+  .screens img{width:100%; border-radius:18px; border:1px solid var(--line); display:block}
+  .screens figcaption{color:var(--muted); font-size:14px; margin-top:9px; line-height:1.45}
+  .screens figcaption b{color:var(--text); font-weight:600}
   .feats{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:0 0 44px}
   .feat{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px}
   .feat b{display:block; font-size:15px; margin-bottom:4px}
@@ -65,10 +70,14 @@
 
   <p class="lead">A small Android app that runs Node.js and Python bots on the device in your pocket. No login, no account, no server bill - your bot files stay on the phone.</p>
 
-  <div class="shots">
-    <img src="shot-bots.png" alt="Bot Server: bot list with live state">
-    <img src="shot-settings.png" alt="Bot Server: app settings">
-  </div>
+  <section class="screens">
+    <figure><img src="s-bots.png" alt="Bots list"><figcaption><b>Bots</b> - start, stop, open the console, see which are running.</figcaption></figure>
+    <figure><img src="s-create.png" alt="Create a bot"><figcaption><b>Create</b> - a new bot in Node.js or Python, with a RAM limit you choose.</figcaption></figure>
+    <figure><img src="s-console.png" alt="Console"><figcaption><b>Console</b> - live output from the running bot, with restart and clear.</figcaption></figure>
+    <figure><img src="s-env.png" alt="Environment"><figcaption><b>Environment</b> - tokens and keys stored encrypted on the phone, values hidden on screen.</figcaption></figure>
+    <figure><img src="s-files.png" alt="Files"><figcaption><b>Files</b> - the bot's own folder: browse, upload, rename, zip and back up.</figcaption></figure>
+    <figure><img src="s-settings.png" alt="App settings"><figcaption><b>Settings</b> - theme, keeping the bot alive in the background, and updates.</figcaption></figure>
+  </section>
 
   <h2>What it does</h2>
   <div class="feats">
