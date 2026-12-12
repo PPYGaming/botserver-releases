@@ -32,27 +32,38 @@
   .lead{font-size:18px; color:#d6dbe6; max-width:34em; margin:0 0 34px}
   .shots{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin:0 0 40px}
   .shots img{width:100%; border-radius:18px; border:1px solid var(--line); display:block}
-  .screens{display:grid; grid-template-columns:1fr; gap:34px; margin:0 0 56px}
-  .screen{display:grid; grid-template-columns:200px 1fr; gap:34px; align-items:center}
-  .shot img{width:100%; display:block; border-radius:16px; border:1px solid var(--line);
-    box-shadow:0 24px 50px -24px rgba(0,0,0,.8)}
-  .kick{display:inline-block; font-size:11.5px; letter-spacing:.16em; text-transform:uppercase;
-    color:#a5b4ff; margin-bottom:8px}
-  .screen h3{margin:0 0 10px; font-size:20px; line-height:1.28; letter-spacing:-.01em}
-  .screen p{margin:0; color:#c3c9d6; font-size:15px; line-height:1.66; max-width:36em}
-  .screen:nth-child(even) .shot{order:2}
-  @media (min-width:1040px){ .screen{grid-template-columns:230px 1fr; gap:44px} }
-  @media (max-width:620px){
-    .screens{gap:30px}
-    .screen{grid-template-columns:1fr; gap:16px; justify-items:start}
-    .screen:nth-child(even) .shot{order:0}
-    .shot{max-width:210px}
-    .screen h3{font-size:18px}
+  .screens{display:grid; grid-template-columns:1fr; gap:26px 26px; margin:0 0 54px}
+  .screen{display:grid; grid-template-columns:112px 1fr; gap:18px; align-items:start}
+  .shot img{width:100%; display:block; border-radius:12px; border:1px solid var(--line);
+    box-shadow:0 16px 34px -20px rgba(0,0,0,.8)}
+  .kick{display:inline-block; font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+    color:#a5b4ff; margin-bottom:6px}
+  .screen h3{margin:0 0 7px; font-size:16.5px; line-height:1.3; letter-spacing:-.01em}
+  .screen p{margin:0; color:#c3c9d6; font-size:14px; line-height:1.6}
+  @media (min-width:820px){
+    .screens{grid-template-columns:1fr 1fr; gap:30px 28px}
+    .screen{grid-template-columns:120px 1fr}
+  }
+  @media (max-width:520px){
+    .screens{gap:24px}
+    .screen{grid-template-columns:96px 1fr; gap:14px}
+    .screen h3{font-size:15.5px}
+    .screen p{font-size:13.5px}
   }
   .feats{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:0 0 44px}
   .feat{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px}
   .feat b{display:block; font-size:15px; margin-bottom:4px}
   .feat span{color:var(--muted); font-size:14.5px}
+  .links{display:grid; grid-template-columns:1fr; gap:14px; margin:44px 0 0}
+  @media (min-width:620px){ .links{grid-template-columns:1fr 1fr; gap:16px} }
+  .linkcard{display:flex; align-items:center; gap:14px; padding:16px 18px; border-radius:16px;
+    background:var(--card); border:1px solid var(--line); text-decoration:none; color:var(--text);
+    transition:border-color .18s ease, transform .18s ease}
+  .linkcard:hover{border-color:rgba(139,92,246,.55); transform:translateY(-1px)}
+  .lico{width:38px; height:38px; border-radius:11px; flex:0 0 auto; display:grid; place-items:center;
+    background:linear-gradient(150deg,rgba(139,92,246,.28),rgba(107,123,255,.14)); color:#c9c2ff}
+  .ltxt b{display:block; font-size:15px; font-weight:600; letter-spacing:-.01em}
+  .ltxt i{display:block; font-style:normal; color:var(--muted); font-size:13px; margin-top:2px}
   .get{background:linear-gradient(180deg,#141a2e,#0f1424); border:1px solid var(--line); border-radius:20px; padding:26px 24px; text-align:center}
   .btn{
     display:inline-block; margin:6px 0 10px; padding:15px 30px; border-radius:999px;
@@ -62,9 +73,6 @@
   .btn:hover{filter:brightness(1.06)}
   .meta{color:var(--muted); font-size:13.5px; margin:0}
   .meta code{color:#cfd3dc; font-size:12.5px}
-  footer{margin-top:44px; padding-top:22px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; display:flex; flex-wrap:wrap; gap:8px 20px}
-  footer a{color:var(--muted); text-decoration:none}
-  footer a:hover{color:var(--text)}
   .fine{color:#6f7789; font-size:12.5px; margin-top:16px}
 </style>
 </head>
@@ -145,16 +153,24 @@
 
   <div class="get" id="get">
     <h2>Get Bot Server</h2>
-    <a class="btn" id="dl" href="BotServer-1.0.24.apk" download>Download the APK</a>
-    <p class="meta" id="dlmeta">Latest version 1.0.24 - Android 10 and newer</p>
+    <a class="btn" id="dl" href="BotServer-1.0.27.apk" download>Download the APK</a>
+    <p class="meta" id="dlmeta">Latest version 1.0.27 - Android 10 and newer</p>
   </div>
 
-  <footer>
-    <a href="about.html">About</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="https://discord.gg/tamilcrafters" target="_blank" rel="noopener">Discord</a>
-    <a href="https://tamilcraftersstudio.in" target="_blank" rel="noopener">Tamil Crafters Studio</a>
-  </footer>
+  <section class="links">
+    <a class="linkcard" href="https://discord.gg/tamilcrafters" target="_blank" rel="noopener">
+      <span class="lico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19.3 5.3A16.9 16.9 0 0 0 15.1 4l-.3.6a12.5 12.5 0 0 1 3.7 1.9 12 12 0 0 0-10.9 0A12.6 12.6 0 0 1 11.2 4.6L11 4a16.9 16.9 0 0 0-4.3 1.3C4 9 3.3 12.6 3.6 16.2a17 17 0 0 0 5.2 2.6l.7-1.1c-.6-.2-1.2-.5-1.8-.9l.4-.3a12.1 12.1 0 0 0 10.4 0l.4.3c-.6.4-1.2.7-1.8.9l.7 1.1a17 17 0 0 0 5.2-2.6c.4-4.2-.6-7.8-2.7-11zM9.7 14.2c-.8 0-1.5-.7-1.5-1.6s.7-1.6 1.5-1.6 1.5.7 1.5 1.6-.7 1.6-1.5 1.6zm4.6 0c-.8 0-1.5-.7-1.5-1.6s.7-1.6 1.5-1.6 1.5.7 1.5 1.6-.7 1.6-1.5 1.6z"/></svg>
+      </span>
+      <span class="ltxt"><b>Discord</b><i>Bugs, questions and new builds</i></span>
+    </a>
+    <a class="linkcard" href="https://tamilcraftersstudio.in" target="_blank" rel="noopener">
+      <span class="lico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3.2c2.4 2.5 3.6 5.6 3.6 8.8s-1.2 6.3-3.6 8.8c-2.4-2.5-3.6-5.6-3.6-8.8S9.6 5.7 12 3.2z"/></svg>
+      </span>
+      <span class="ltxt"><b>Tamil Crafters Studio</b><i>Our other apps and projects</i></span>
+    </a>
+  </section>
   <p class="fine">Built by Tamil Crafters Studio. Install from this page; the app updates itself from this same site.</p>
 </div>
 
