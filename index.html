@@ -55,7 +55,7 @@
   @media (prefers-reduced-motion: reduce){ .boot{display:none} }
   @media (max-width:520px){ .boot-mark img,.boot-ring{width:68px;height:68px;border-radius:17px} }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth; overflow-x:clip}
   html,body{margin:0}
   body{
     background:var(--bg); color:var(--text);
@@ -81,7 +81,7 @@
 
   /* hero */
   .hero{position:relative; padding:clamp(40px,6vw,86px) 0 clamp(36px,5vw,72px)}
-  .hero:before{content:""; position:absolute; inset:-20% -10% auto; height:70%;
+  .hero:before{content:""; position:absolute; inset:-20% 0 auto; height:70%;
     background:radial-gradient(55% 60% at 30% 0%, rgba(139,92,246,.22), transparent 70%); pointer-events:none}
   .hero .wrap{position:relative; display:grid; gap:clamp(28px,4vw,56px); align-items:center;
     grid-template-columns:1fr}
