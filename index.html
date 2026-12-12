@@ -32,11 +32,23 @@
   .lead{font-size:18px; color:#d6dbe6; max-width:34em; margin:0 0 34px}
   .shots{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin:0 0 40px}
   .shots img{width:100%; border-radius:18px; border:1px solid var(--line); display:block}
-  .screens{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px 18px; margin:0 0 44px}
-  .screens figure{margin:0}
-  .screens img{width:100%; border-radius:18px; border:1px solid var(--line); display:block}
-  .screens figcaption{color:var(--muted); font-size:14px; margin-top:9px; line-height:1.45}
-  .screens figcaption b{color:var(--text); font-weight:600}
+  .screens{display:grid; grid-template-columns:1fr; gap:34px; margin:0 0 56px}
+  .screen{display:grid; grid-template-columns:200px 1fr; gap:34px; align-items:center}
+  .shot img{width:100%; display:block; border-radius:16px; border:1px solid var(--line);
+    box-shadow:0 24px 50px -24px rgba(0,0,0,.8)}
+  .kick{display:inline-block; font-size:11.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:#a5b4ff; margin-bottom:8px}
+  .screen h3{margin:0 0 10px; font-size:20px; line-height:1.28; letter-spacing:-.01em}
+  .screen p{margin:0; color:#c3c9d6; font-size:15px; line-height:1.66; max-width:36em}
+  .screen:nth-child(even) .shot{order:2}
+  @media (min-width:1040px){ .screen{grid-template-columns:230px 1fr; gap:44px} }
+  @media (max-width:620px){
+    .screens{gap:30px}
+    .screen{grid-template-columns:1fr; gap:16px; justify-items:start}
+    .screen:nth-child(even) .shot{order:0}
+    .shot{max-width:210px}
+    .screen h3{font-size:18px}
+  }
   .feats{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:0 0 44px}
   .feat{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px}
   .feat b{display:block; font-size:15px; margin-bottom:4px}
@@ -71,12 +83,54 @@
   <p class="lead">A small Android app that runs Node.js and Python bots on the device in your pocket. No login, no account, no server bill - your bot files stay on the phone.</p>
 
   <section class="screens">
-    <figure><img src="s-bots.png" alt="Bots list"><figcaption><b>Bots</b> - start, stop, open the console, see which are running.</figcaption></figure>
-    <figure><img src="s-create.png" alt="Create a bot"><figcaption><b>Create</b> - a new bot in Node.js or Python, with a RAM limit you choose.</figcaption></figure>
-    <figure><img src="s-console.png" alt="Console"><figcaption><b>Console</b> - live output from the running bot, with restart and clear.</figcaption></figure>
-    <figure><img src="s-env.png" alt="Environment"><figcaption><b>Environment</b> - tokens and keys stored encrypted on the phone, values hidden on screen.</figcaption></figure>
-    <figure><img src="s-files.png" alt="Files"><figcaption><b>Files</b> - the bot's own folder: browse, upload, rename, zip and back up.</figcaption></figure>
-    <figure><img src="s-settings.png" alt="App settings"><figcaption><b>Settings</b> - theme, keeping the bot alive in the background, and updates.</figcaption></figure>
+    <article class="screen">
+      <div class="shot"><img src="s-bots.png" alt="Bots list"></div>
+      <div class="sdesc">
+        <span class="kick">Bots</span>
+        <h3>Start, stop, watch</h3>
+        <p>Every bot with its runtime, uptime and memory. Start or stop one, open its console, or tap through to its files and settings.</p>
+      </div>
+    </article>
+    <article class="screen">
+      <div class="shot"><img src="s-create.png" alt="Create a bot"></div>
+      <div class="sdesc">
+        <span class="kick">Create</span>
+        <h3>A new bot in two steps</h3>
+        <p>Pick Node.js or Python, set the memory it may use, and point it at your script. The runtime is already on the phone.</p>
+      </div>
+    </article>
+    <article class="screen">
+      <div class="shot"><img src="s-console.png" alt="Console"></div>
+      <div class="sdesc">
+        <span class="kick">Console</span>
+        <h3>See what it is doing</h3>
+        <p>Live output from the running bot, with restart and clear next to it. No cable, no laptop, no terminal app.</p>
+      </div>
+    </article>
+    <article class="screen">
+      <div class="shot"><img src="s-env.png" alt="Environment"></div>
+      <div class="sdesc">
+        <span class="kick">Environment</span>
+        <h3>Secrets stay encrypted</h3>
+        <p>Tokens and keys are stored encrypted on the phone and shown hidden on screen. They never sit in the bot's folder as plain text.</p>
+      </div>
+    </article>
+    <article class="screen">
+      <div class="shot"><img src="s-files.png" alt="Files"></div>
+      <div class="sdesc">
+        <span class="kick">Files</span>
+        <h3>The bot's own folder</h3>
+        <p>Browse the files the bot can see, upload new ones, rename, zip or back the folder up in one tap.</p>
+      </div>
+    </article>
+    <article class="screen">
+      <div class="shot"><img src="s-settings.png" alt="App settings"></div>
+      <div class="sdesc">
+        <span class="kick">Settings</span>
+        <h3>Make it behave how you want</h3>
+        <p>Light or dark, keeping bots alive in the background, and the update check that pulls new versions from this site.</p>
+      </div>
+    </article>
   </section>
 
   <h2>What it does</h2>
