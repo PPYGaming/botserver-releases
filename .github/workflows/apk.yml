@@ -13,23 +13,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: join the uploaded 1.0.30 parts
+      - name: join the uploaded 1.0.31 parts
         run: |
           set -e
-          if ls *-BotServer-1.0.30.apk.part0 >/dev/null 2>&1; then
-            : > BotServer-1.0.30.apk
+          if ls *-BotServer-1.0.31.apk.part0 >/dev/null 2>&1; then
+            : > BotServer-1.0.31.apk
             for i in 0 1 2 3; do
-              f=$(ls *-BotServer-1.0.30.apk.part$i 2>/dev/null | head -1)
+              f=$(ls *-BotServer-1.0.31.apk.part$i 2>/dev/null | head -1)
               if [ -z "$f" ]; then echo "missing part $i"; exit 1; fi
-              cat "$f" >> BotServer-1.0.30.apk
+              cat "$f" >> BotServer-1.0.31.apk
             done
-            echo "f7cadf7dee3763dc568038203d23558eb614befd2a4497ee62cf58dab339c6c8  BotServer-1.0.30.apk" | sha256sum -c -
-            git rm -q --ignore-unmatch *-BotServer-1.0.30.apk.part* || true
+            echo "60733a6df1d1834fb28a265e510759c8201b9d652e622a17a568fc3d5e04671e  BotServer-1.0.31.apk" | sha256sum -c -
+            git rm -q --ignore-unmatch *-BotServer-1.0.31.apk.part* || true
             git rm -q --ignore-unmatch *-BotServer-1.0.28.apk.part* || true
           else
             echo "no parts, nothing to join"
           fi
-          ls -l BotServer-1.0.30.apk 2>/dev/null || true
+          ls -l BotServer-1.0.31.apk 2>/dev/null || true
       - name: tidy uploaded screenshot names
         run: |
           set -e
@@ -42,6 +42,6 @@ jobs:
           git config user.name "tcs-bot"
           git config user.email "tcs-bot@users.noreply.github.com"
           git add -A
-          git commit -m "APK 1.0.30 and screenshots [skip ci]" || echo "nothing to commit"
+          git commit -m "APK 1.0.31 and screenshots [skip ci]" || echo "nothing to commit"
           git pull --rebase --autostash origin main || true
           git push origin HEAD:main || echo "nothing to push"
