@@ -13,23 +13,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: join the uploaded 1.0.37 parts
+      - name: join the uploaded 1.0.39 parts
         run: |
           set -e
-          if ls *BotServer-1.0.37.apk.part0 >/dev/null 2>&1; then
-            : > BotServer-1.0.37.apk
+          if ls *BotServer-1.0.39.apk.part0 >/dev/null 2>&1; then
+            : > BotServer-1.0.39.apk
             for i in 0 1 2 3 4; do
-              f=$(ls *BotServer-1.0.37.apk.part$i 2>/dev/null | head -1)
+              f=$(ls *BotServer-1.0.39.apk.part$i 2>/dev/null | head -1)
               if [ -z "$f" ]; then echo "missing part $i"; exit 1; fi
-              cat "$f" >> BotServer-1.0.37.apk
+              cat "$f" >> BotServer-1.0.39.apk
             done
-            echo "350400a0250a0074a4659e91b9396bc59009d8abe8523cbc2f32793872bae84d  BotServer-1.0.37.apk" | sha256sum -c -
-            git rm -q --ignore-unmatch *BotServer-1.0.37.apk.part* || true
+            echo "0d63947d9d90e18cc743706137bfb688dda47e900e8e61b36e9093dc47a28b85  BotServer-1.0.39.apk" | sha256sum -c -
+            git rm -q --ignore-unmatch *BotServer-1.0.39.apk.part* || true
             git rm -q --ignore-unmatch *BotServer-1.0.28.apk.part* || true
+            git rm -q --ignore-unmatch *BotServer-1.0.38.apk.part* || true
           else
             echo "no parts, nothing to join"
           fi
-          ls -l BotServer-1.0.37.apk 2>/dev/null || true
+          ls -l BotServer-1.0.39.apk 2>/dev/null || true
       - name: tidy uploaded screenshot names
         run: |
           set -e
@@ -42,6 +43,6 @@ jobs:
           git config user.name "tcs-bot"
           git config user.email "tcs-bot@users.noreply.github.com"
           git add -A
-          git commit -m "APK 1.0.37 and screenshots [skip ci]" || echo "nothing to commit"
+          git commit -m "APK 1.0.39 and screenshots [skip ci]" || echo "nothing to commit"
           git pull --rebase --autostash origin main || true
           git push origin HEAD:main || echo "nothing to push"
